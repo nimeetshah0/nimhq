@@ -1,10 +1,11 @@
 import { socials, site } from "@/lib/site";
-import { GitHubIcon, MailIcon, MediumIcon, XIcon } from "./icons";
+import { GitHubIcon, LinkedInIcon, MailIcon, MediumIcon, XIcon } from "./icons";
 import { Reveal } from "./reveal";
 import { Section } from "./section";
 
 const ICONS = {
   github: GitHubIcon,
+  linkedin: LinkedInIcon,
   x: XIcon,
   medium: MediumIcon,
   mail: MailIcon,
@@ -81,7 +82,7 @@ export function About() {
               </h3>
               <ul className="mt-3 space-y-1.5">
                 {socials.map((s) => {
-                  const Icon = ICONS[s.id as keyof typeof ICONS];
+                  const Icon = ICONS[s.id];
 
                   return (
                     <li key={s.id}>
