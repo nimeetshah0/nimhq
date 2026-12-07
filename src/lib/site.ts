@@ -145,6 +145,12 @@ export const playground: {
   source?: string;
 }[] = [
   {
+    id: "signal-or-trap",
+    name: "signalortrap.nimhq.com",
+    href: "https://signalortrap.nimhq.com",
+    note: "A daily 5-card game — real signal or statistical trap?",
+  },
+  {
     id: "minesweeper",
     name: "minesweeper.nimhq.com",
     href: "https://minesweeper.nimhq.com",
