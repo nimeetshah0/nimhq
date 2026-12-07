@@ -126,9 +126,9 @@ export function Products() {
         <p className="font-mono text-[11px] uppercase tracking-wider text-faint">
           $ ls ~/playground — smaller things, not products
         </p>
-        <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:gap-10">
+        <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {playground.map((item) => (
-            <div key={item.id} className="flex-1">
+            <div key={item.id}>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <a
                   href={item.href}

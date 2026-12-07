@@ -16,7 +16,10 @@ const FOCUS = [
   { label: "Chrome extensions", detail: "Badgy, Pepper" },
   { label: "Google Drive / Workspace apps", detail: "DocTick" },
   { label: "Open-source tooling", detail: "Pepper, pi-subagents" },
-  { label: "Web toys & experiments", detail: "Minesweeper, Media Player" },
+  {
+    label: "Web toys & experiments",
+    detail: "Signal or Trap, Minesweeper, Media Player",
+  },
 ];
 
 export function About() {
