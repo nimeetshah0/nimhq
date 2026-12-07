@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { nav, site } from "@/lib/site";
-import { GitHubIcon, XIcon } from "./icons";
+import { GitHubIcon, LinkedInIcon, XIcon } from "./icons";
 
 export function SiteHeader() {
   return (
@@ -38,6 +38,15 @@ export function SiteHeader() {
             className="flex h-8 w-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-panel hover:text-ink"
           >
             <GitHubIcon className="h-4 w-4" />
+          </a>
+          <a
+            href={site.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="flex h-8 w-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-panel hover:text-ink"
+          >
+            <LinkedInIcon className="h-4 w-4" />
           </a>
           <a
             href="https://x.com/nimeetshah"

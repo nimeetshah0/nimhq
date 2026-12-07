@@ -1,9 +1,10 @@
 import { getCurrentYear } from "@/lib/build-info";
 import { socials, site } from "@/lib/site";
-import { GitHubIcon, MailIcon, MediumIcon, XIcon } from "./icons";
+import { GitHubIcon, LinkedInIcon, MailIcon, MediumIcon, XIcon } from "./icons";
 
 const ICONS = {
   github: GitHubIcon,
+  linkedin: LinkedInIcon,
   x: XIcon,
   medium: MediumIcon,
   mail: MailIcon,
@@ -36,7 +37,7 @@ export async function SiteFooter() {
 
         <ul className="flex flex-wrap items-center gap-2">
           {socials.map((s) => {
-            const Icon = ICONS[s.id as keyof typeof ICONS];
+            const Icon = ICONS[s.id];
 
             return (
               <li key={s.id}>

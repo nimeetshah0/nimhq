@@ -10,6 +10,14 @@ export function GitHubIcon(props: IconProps) {
   );
 }
 
+export function LinkedInIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M19.04 19.04h-2.96v-4.64c0-1.11-.02-2.53-1.54-2.53-1.54 0-1.78 1.2-1.78 2.45v4.72H9.79V9.5h2.85v1.3h.04c.4-.75 1.36-1.54 2.81-1.54 3 0 3.55 1.98 3.55 4.55v5.23ZM6.45 8.19a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44ZM7.93 19.04H4.96V9.5h2.97v9.54ZM20.52 2H3.48C2.66 2 2 2.65 2 3.44v17.12C2 21.36 2.66 22 3.48 22h17.04c.81 0 1.48-.64 1.48-1.44V3.44C22 2.65 21.33 2 20.52 2Z" />
+    </svg>
+  );
+}
+
 export function XIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>

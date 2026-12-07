@@ -14,10 +14,17 @@ export const site = {
   email: "contact@nimhq.com",
   github: "https://github.com/nimeetshah0",
   githubHandle: "nimeetshah0",
+  linkedin: "https://www.linkedin.com/in/nimeet-shah/",
 } as const;
 
 export const socials = [
   { id: "github", label: "GitHub", handle: "@nimeetshah0", href: site.github },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    handle: "in/nimeet-shah",
+    href: site.linkedin,
+  },
   {
     id: "x",
     label: "X",
