@@ -1,6 +1,6 @@
 import { getRepos } from "@/lib/github";
 import { products, site } from "@/lib/site";
-import { ArrowIcon, GitHubIcon, TerminalIcon } from "./icons";
+import { ArrowIcon, DownloadIcon, GitHubIcon, TerminalIcon } from "./icons";
 
 function TerminalCard() {
   return (
@@ -92,6 +92,14 @@ export async function Hero() {
             >
               Explore products
               <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </a>
+            <a
+              href={site.resume.pdf}
+              download={site.resume.filename}
+              className="inline-flex items-center gap-2 rounded-lg border border-edge-2 bg-panel/60 px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+            >
+              <DownloadIcon className="h-4 w-4" />
+              Resume
             </a>
             <a
               href={site.github}

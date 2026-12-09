@@ -1,5 +1,12 @@
 import { socials, site } from "@/lib/site";
-import { GitHubIcon, LinkedInIcon, MailIcon, MediumIcon, XIcon } from "./icons";
+import {
+  DownloadIcon,
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+  MediumIcon,
+  XIcon,
+} from "./icons";
 import { Reveal } from "./reveal";
 import { Section } from "./section";
 
@@ -104,6 +111,19 @@ export function About() {
                     </li>
                   );
                 })}
+                <li>
+                  <a
+                    href={site.resume.pdf}
+                    download={site.resume.filename}
+                    className="group -mx-2 flex items-center gap-3 rounded-md px-2 py-1.5 transition-colors hover:bg-panel-2"
+                  >
+                    <DownloadIcon className="h-4 w-4 text-faint transition-colors group-hover:text-accent" />
+                    <span className="text-sm text-ink">Resume</span>
+                    <span className="ml-auto font-mono text-xs text-faint">
+                      PDF
+                    </span>
+                  </a>
+                </li>
               </ul>
             </div>
           </div>

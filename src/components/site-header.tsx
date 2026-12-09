@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { nav, site } from "@/lib/site";
-import { GitHubIcon, LinkedInIcon, XIcon } from "./icons";
+import { DownloadIcon, GitHubIcon, LinkedInIcon, XIcon } from "./icons";
 
 export function SiteHeader() {
   return (
@@ -30,6 +30,14 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-1">
+          <a
+            href={site.resume.pdf}
+            download={site.resume.filename}
+            className="mr-1 inline-flex h-8 items-center gap-1.5 rounded-md border border-edge-2 bg-panel/60 px-2.5 font-mono text-xs text-muted transition-colors hover:border-accent/40 hover:text-accent"
+          >
+            <DownloadIcon className="h-3.5 w-3.5" />
+            Resume
+          </a>
           <a
             href={site.github}
             target="_blank"

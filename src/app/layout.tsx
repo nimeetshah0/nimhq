@@ -38,7 +38,17 @@ export const metadata: Metadata = {
     "open source",
     "portfolio",
   ],
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: {
+      "text/markdown": [
+        {
+          url: site.resume.markdown,
+          title: `${site.name} — Resume (Markdown)`,
+        },
+      ],
+    },
+  },
   openGraph: {
     type: "website",
     url: site.url,

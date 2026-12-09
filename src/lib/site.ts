@@ -15,6 +15,11 @@ export const site = {
   github: "https://github.com/nimeetshah0",
   githubHandle: "nimeetshah0",
   linkedin: "https://www.linkedin.com/in/nimeet-shah/",
+  resume: {
+    pdf: "/Nimeet_Shah_Resume.pdf",
+    markdown: "/resume.md",
+    filename: "Nimeet_Shah_Resume.pdf",
+  },
 } as const;
 
 export const socials = [

@@ -1,6 +1,13 @@
 import { getCurrentYear } from "@/lib/build-info";
 import { socials, site } from "@/lib/site";
-import { GitHubIcon, LinkedInIcon, MailIcon, MediumIcon, XIcon } from "./icons";
+import {
+  DownloadIcon,
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+  MediumIcon,
+  XIcon,
+} from "./icons";
 
 const ICONS = {
   github: GitHubIcon,
@@ -53,6 +60,16 @@ export async function SiteFooter() {
               </li>
             );
           })}
+          <li>
+            <a
+              href={site.resume.pdf}
+              download={site.resume.filename}
+              className="flex h-9 items-center gap-2 rounded-md border border-edge bg-panel/60 px-3 font-mono text-xs text-muted transition-colors hover:border-accent/40 hover:text-accent"
+            >
+              <DownloadIcon className="h-3.5 w-3.5" />
+              Resume
+            </a>
+          </li>
         </ul>
       </div>
     </footer>

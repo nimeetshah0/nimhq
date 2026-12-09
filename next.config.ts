@@ -15,6 +15,38 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async headers() {
+    return [
+      {
+        source: "/Nimeet_Shah_Resume.md",
+        headers: [
+          { key: "Content-Type", value: "text/markdown; charset=utf-8" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
+      },
+      {
+        source: "/Nimeet_Shah_Resume.pdf",
+        headers: [{ key: "X-Content-Type-Options", value: "nosniff" }],
+      },
+    ];
+  },
+  async redirects() {
+    return [
+      {
+        source: "/resume.pdf",
+        destination: "/Nimeet_Shah_Resume.pdf",
+        permanent: false,
+      },
+    ];
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/index.md",
+        destination: "/resume.md",
+      },
+    ];
+  },
 };
 
 export default nextConfig;
