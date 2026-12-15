@@ -22,7 +22,10 @@ const FOCUS = [
   { label: "Senior Software Engineer at Podium", detail: "podium.com" },
   { label: "Chrome extensions", detail: "Badgy, Pepper" },
   { label: "Google Drive / Workspace apps", detail: "DocTick" },
-  { label: "Open-source tooling", detail: "Pepper, pi-subagents" },
+  {
+    label: "Open-source tooling",
+    detail: "lean-driven-development, quint-verify, Pepper, pi-subagents",
+  },
   {
     label: "Web toys & experiments",
     detail: "Signal or Trap, Minesweeper, Media Player",
