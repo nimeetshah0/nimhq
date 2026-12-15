@@ -26,6 +26,8 @@ const OWNER = "nimeetshah0";
 
 /** Repos to surface first, in this order. Everything else follows by recency. */
 const FEATURED = [
+  "lean-driven-development",
+  "quint-verify",
   "pepper",
   "pi-subagents",
   "claude-mobile",
