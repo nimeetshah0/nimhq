@@ -54,15 +54,7 @@ export async function Hero() {
 
       <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-6 pb-20 pt-20 sm:pt-28 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-28">
         <div className="animate-rise">
-          <div className="inline-flex items-center gap-2 rounded-full border border-edge-2 bg-panel/70 px-3 py-1 font-mono text-xs text-muted">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-            </span>
-            building in public
-          </div>
-
-          <p className="mt-6 font-mono text-sm text-accent">
+          <p className="font-mono text-sm text-accent">
             <span className="text-faint">nimeet@nimhq</span>:~$ whoami
           </p>
 
