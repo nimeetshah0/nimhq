@@ -31,6 +31,7 @@ const FEATURED = [
   "pepper",
   "pi-subagents",
   "claude-mobile",
+  "unicorn-island-quest",
   "minesweeper",
   "jobstable",
   "capturetheflag",

@@ -150,6 +150,13 @@ export const playground: {
   source?: string;
 }[] = [
   {
+    id: "unicorn-island-quest",
+    name: "unicorns.nimhq.com",
+    href: "https://unicorns.nimhq.com",
+    note: "A 3D open-world learning adventure in Three.js for Grade 2 & 3 kids",
+    source: "https://github.com/nimeetshah0/unicorn-island-quest",
+  },
+  {
     id: "signal-or-trap",
     name: "signalortrap.nimhq.com",
     href: "https://signalortrap.nimhq.com",

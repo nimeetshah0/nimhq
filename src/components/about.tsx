@@ -28,7 +28,7 @@ const FOCUS = [
   },
   {
     label: "Web toys & experiments",
-    detail: "Signal or Trap, Minesweeper, Media Player",
+    detail: "Unicorn Island Quest, Signal or Trap, Minesweeper, Media Player",
   },
 ];
 
