@@ -1,6 +1,6 @@
 import { getRepos } from "@/lib/github";
 import { products, site } from "@/lib/site";
-import { ArrowIcon, DownloadIcon, GitHubIcon, TerminalIcon } from "./icons";
+import { ArrowIcon, DownloadIcon, GitHubIcon } from "./icons";
 
 function TerminalCard() {
   return (
@@ -112,16 +112,13 @@ export async function Hero() {
             </a>
           </div>
 
-          <div className="mt-10 flex items-center gap-6 font-mono text-xs text-faint">
-            <span className="inline-flex items-center gap-1.5">
-              <TerminalIcon className="h-3.5 w-3.5 text-accent" /> type-safe
-            </span>
+          <div className="mt-10 flex flex-wrap items-center gap-6 font-mono text-xs text-faint">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan" />{" "}
               {products.length} products
             </span>
             {repos.length > 0 ? (
-              <span className="hidden items-center gap-1.5 sm:inline-flex">
+              <span className="inline-flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-violet" />{" "}
                 {repos.length} open-source repos
               </span>
