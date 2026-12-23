@@ -7,7 +7,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-edge/70 bg-canvas/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-6">
         <Link
-          href="#top"
+          href="/"
           className="group flex items-center gap-2 font-mono text-sm text-ink"
         >
           <span className="flex h-6 w-6 items-center justify-center rounded-md border border-edge-2 bg-panel text-accent">

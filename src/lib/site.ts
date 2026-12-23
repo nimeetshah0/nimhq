@@ -51,10 +51,10 @@ export const socials = [
 ] as const;
 
 export const nav = [
-  { label: "Products", href: "#products" },
-  { label: "Open source", href: "#open-source" },
-  { label: "Writing", href: "#writing" },
-  { label: "About", href: "#about" },
+  { label: "Products", href: "/#products" },
+  { label: "Open source", href: "/#open-source" },
+  { label: "Notes", href: "/notes" },
+  { label: "About", href: "/#about" },
 ] as const;
 
 export type ProductStatus = "live" | "beta";

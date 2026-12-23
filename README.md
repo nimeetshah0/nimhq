@@ -18,22 +18,22 @@ or pulled live from public APIs.
 
 ## Sections
 
-| Section     | Source                                |
-| ----------- | ------------------------------------- |
-| Hero        | `src/components/hero.tsx`             |
-| Products    | `src/lib/site.ts` → `products[]`      |
-| Open source | GitHub REST API (`src/lib/github.ts`) |
-| Writing     | Medium RSS feed (`src/lib/medium.ts`) |
-| About       | `src/components/about.tsx`            |
+| Section     | Source                                    |
+| ----------- | ----------------------------------------- |
+| Hero        | `src/components/hero.tsx`                 |
+| Products    | `src/lib/site.ts` → `products[]`          |
+| Open source | GitHub REST API (`src/lib/github.ts`)     |
+| Notes       | `content/notes/*.md` (`src/lib/notes.ts`) |
+| About       | `src/components/about.tsx`                |
 
 Social share cards (Open Graph + Twitter) are generated at build time from
 `src/lib/og.tsx` via `next/og`, using the Geist fonts in `assets/fonts`. The
 fonts are licensed under the SIL Open Font License — see
 [`assets/fonts/OFL.txt`](./assets/fonts/OFL.txt).
 
-The GitHub and Medium data are fetched server-side, cached with
-`use cache` + `cacheLife('hours')`, and refreshed in the background — so the
-page is served as a static shell but stays current without a redeploy.
+The GitHub data is fetched server-side, cached with `use cache` +
+`cacheLife('hours')`, and refreshed in the background — so the page is served as
+a static shell but stays current without a redeploy.
 
 ## Local development
 
@@ -64,6 +64,24 @@ Repos are filtered and ordered in **`src/lib/github.ts`**:
 - `LIMIT` — how many cards to show
 
 Forks, archived and disabled repos are excluded automatically.
+
+### Adding a note
+
+Add a `.md` file to **`content/notes/`** with YAML frontmatter:
+
+```markdown
+---
+title: "My note title"
+date: "2026-12-23"
+summary: "Optional short summary (auto-generated from the body if omitted)."
+tags: [engineering, notes]
+---
+
+Write in standard Markdown (GFM supported).
+```
+
+Set `draft: true` to hide a note from the list and build. Published notes appear
+automatically on the homepage, `/notes`, `/notes/<slug>`, and `/sitemap.xml`.
 
 ## Deploying
 
