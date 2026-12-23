@@ -92,7 +92,7 @@ export async function OpenSource() {
           href={site.github}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 font-mono text-sm text-accent transition-opacity hover:opacity-80"
+          className="inline-flex min-h-6 items-center gap-2 font-mono text-sm text-accent transition-opacity hover:opacity-80"
         >
           <GitHubIcon className="h-4 w-4" />
           github.com/{site.githubHandle}

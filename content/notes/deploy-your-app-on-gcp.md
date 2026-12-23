@@ -37,7 +37,7 @@ First we will look at how to deploy the client.
        secure: always
    ```
 
-3. Get the `gcloud` SDK. See [here](https://cloud.google.com/sdk/docs/install) for instructions for your OS.
+3. Get the `gcloud` SDK. See [the gcloud SDK installation guide](https://cloud.google.com/sdk/docs/install) for instructions for your OS.
 4. Run the following command to setup the correct environment for GCP on your local machine
 
    ```bash

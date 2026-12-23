@@ -134,7 +134,7 @@ export function Products() {
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 font-mono text-sm text-ink transition-colors hover:text-accent"
+                  className="inline-flex min-h-6 items-center gap-1.5 font-mono text-sm text-ink transition-colors hover:text-accent"
                 >
                   <GlobeIcon className="h-3.5 w-3.5 text-faint" />
                   {item.name}
@@ -145,10 +145,10 @@ export function Products() {
                     href={item.source}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-[11px] text-faint transition-colors hover:text-accent"
+                    className="inline-flex min-h-6 items-center gap-1 px-1 font-mono text-[11px] text-faint transition-colors hover:text-accent"
                   >
                     <CodeIcon className="h-3 w-3" />
-                    source
+                    source <span className="sr-only">for {item.name}</span>
                   </a>
                 ) : null}
               </div>

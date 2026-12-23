@@ -13,7 +13,7 @@
   --color-edge-2: #2a313a;
   --color-ink: #e8eaed;
   --color-muted: #98a1ac;
-  --color-faint: #5c6470;
+  --color-faint: #828c9a;
   --color-accent: #57e68b;
   --color-accent-2: #34d37a;
   --color-amber: #f5c451;
@@ -41,11 +41,9 @@
 
 @keyframes rise {
   from {
-    opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }

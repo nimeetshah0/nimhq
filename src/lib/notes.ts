@@ -16,6 +16,21 @@ export type Note = NoteMeta & {
   content: string;
 };
 
+export type SearchableNote = NoteMeta & {
+  plainText: string;
+};
+
+export type NoteSearchResult = NoteMeta & {
+  score: number;
+  snippet: string;
+  url: string;
+  markdownUrl: string;
+};
+
+type LoadedNote = Note & {
+  plainText: string;
+};
+
 const NOTES_DIR = join(process.cwd(), "content/notes");
 
 function unquote(value: string): string {
@@ -151,13 +166,13 @@ function readStringArray(
   return Array.isArray(value) ? value : [];
 }
 
-function loadAllNotes(): Note[] {
+function loadAllNotes(): LoadedNote[] {
   if (!existsSync(NOTES_DIR)) {
     return [];
   }
 
   const files = readdirSync(NOTES_DIR).filter((file) => file.endsWith(".md"));
-  const notes: Note[] = [];
+  const notes: LoadedNote[] = [];
 
   for (const file of files) {
     const slug = file.slice(0, -3);
@@ -187,6 +202,7 @@ function loadAllNotes(): Note[] {
       originalUrl,
       draft,
       content,
+      plainText,
     });
   }
 
@@ -195,16 +211,247 @@ function loadAllNotes(): Note[] {
   );
 }
 
+function toNoteMeta(note: LoadedNote): NoteMeta {
+  const { content: _content, plainText: _plainText, ...meta } = note;
+
+  return meta;
+}
+
+function toNote(note: LoadedNote): Note {
+  const { plainText: _plainText, ...rest } = note;
+
+  return rest;
+}
+
+function countOccurrences(haystack: string, needle: string): number {
+  if (!needle) {
+    return 0;
+  }
+
+  let count = 0;
+  let index = haystack.indexOf(needle);
+
+  while (index !== -1) {
+    count += 1;
+    index = haystack.indexOf(needle, index + needle.length);
+  }
+
+  return count;
+}
+
+function buildSnippet(
+  plainText: string,
+  summary: string,
+  terms: string[],
+  maxLength = 180,
+): string {
+  if (!plainText || terms.length === 0) {
+    return summary;
+  }
+
+  const lowerBody = plainText.toLowerCase();
+  let firstMatch = -1;
+
+  for (const term of terms) {
+    const index = lowerBody.indexOf(term);
+    if (index !== -1 && (firstMatch === -1 || index < firstMatch)) {
+      firstMatch = index;
+    }
+  }
+
+  if (firstMatch === -1) {
+    return summary;
+  }
+
+  if (plainText.length <= maxLength) {
+    return plainText;
+  }
+
+  const halfWindow = Math.floor(maxLength / 2);
+  let start = Math.max(0, firstMatch - halfWindow);
+  let end = Math.min(plainText.length, start + maxLength);
+
+  if (end - start < maxLength) {
+    start = Math.max(0, end - maxLength);
+  }
+
+  if (start > 0) {
+    const nextSpace = plainText.indexOf(" ", start);
+    if (nextSpace !== -1 && nextSpace < firstMatch) {
+      start = nextSpace + 1;
+    }
+  }
+
+  if (end < plainText.length) {
+    const prevSpace = plainText.lastIndexOf(" ", end);
+    if (prevSpace > firstMatch) {
+      end = prevSpace;
+    }
+  }
+
+  const prefix = start > 0 ? "…" : "";
+  const suffix = end < plainText.length ? "…" : "";
+
+  return `${prefix}${plainText.slice(start, end).trim()}${suffix}`;
+}
+
 /** Returns published notes metadata sorted newest-first. */
 export function getAllNotes(): NoteMeta[] {
-  return loadAllNotes().map(({ content: _content, ...meta }) => meta);
+  return loadAllNotes().map(toNoteMeta);
+}
+
+/** Returns published notes with full Markdown content sorted newest-first. */
+export function getAllNotesWithContent(): Note[] {
+  return loadAllNotes().map(toNote);
 }
 
 /** Returns a single published note by slug, matching against known files only. */
 export function getNoteBySlug(slug: string): Note | null {
   const match = loadAllNotes().find((note) => note.slug === slug);
 
-  return match ?? null;
+  return match ? toNote(match) : null;
+}
+
+/** Returns the exact raw Markdown file contents (including frontmatter) for a published note. */
+export function getRawNoteMarkdown(slug: string): string | null {
+  const match = loadAllNotes().find((note) => note.slug === slug);
+  if (!match) {
+    return null;
+  }
+
+  return readFileSync(join(NOTES_DIR, `${match.slug}.md`), "utf-8");
+}
+
+/** Returns all unique tags across published notes, sorted alphabetically. */
+export function getAllTags(): string[] {
+  const tags = new Set<string>();
+
+  for (const note of loadAllNotes()) {
+    for (const tag of note.tags) {
+      if (tag) {
+        tags.add(tag);
+      }
+    }
+  }
+
+  return Array.from(tags).sort((a, b) => a.localeCompare(b));
+}
+
+/**
+ * Searches published notes with multi-term case-insensitive ranking:
+ * title > tags > summary > plainText body.
+ */
+export function searchNotes(options: {
+  q?: string;
+  tag?: string;
+  limit?: number;
+}): NoteSearchResult[] {
+  const normalizedTag = options.tag?.trim().toLowerCase() ?? "";
+  const normalizedQuery = options.q?.trim().toLowerCase() ?? "";
+  const terms = normalizedQuery
+    ? Array.from(new Set(normalizedQuery.split(/\s+/).filter(Boolean)))
+    : [];
+
+  let candidates = loadAllNotes();
+
+  if (normalizedTag) {
+    candidates = candidates.filter((note) =>
+      note.tags.some((tag) => tag.toLowerCase() === normalizedTag),
+    );
+  }
+
+  let results: NoteSearchResult[];
+
+  if (terms.length === 0) {
+    results = candidates.map((note) => ({
+      ...toNoteMeta(note),
+      score: 0,
+      snippet: note.summary,
+      url: `/notes/${note.slug}`,
+      markdownUrl: `/notes/${note.slug}.md`,
+    }));
+  } else {
+    results = [];
+
+    for (const note of candidates) {
+      const lowerTitle = note.title.toLowerCase();
+      const lowerTags = note.tags.map((tag) => tag.toLowerCase());
+      const lowerSummary = note.summary.toLowerCase();
+      const lowerBody = note.plainText.toLowerCase();
+
+      let score = 0;
+      let matchedTerms = 0;
+
+      if (terms.length > 1 && lowerTitle.includes(normalizedQuery)) {
+        score += 12;
+      }
+
+      for (const term of terms) {
+        let termMatched = false;
+
+        if (lowerTitle.includes(term)) {
+          score += 10;
+          termMatched = true;
+        }
+
+        if (lowerTags.some((tag) => tag === term)) {
+          score += 8;
+          termMatched = true;
+        } else if (lowerTags.some((tag) => tag.includes(term))) {
+          score += 6;
+          termMatched = true;
+        }
+
+        if (lowerSummary.includes(term)) {
+          score += 4;
+          termMatched = true;
+        }
+
+        const bodyCount = countOccurrences(lowerBody, term);
+        if (bodyCount > 0) {
+          score += 1 + Math.min(bodyCount - 1, 3);
+          termMatched = true;
+        }
+
+        if (termMatched) {
+          matchedTerms += 1;
+        }
+      }
+
+      if (score === 0) {
+        continue;
+      }
+
+      if (matchedTerms === terms.length && terms.length > 1) {
+        score += 5;
+      }
+
+      results.push({
+        ...toNoteMeta(note),
+        score,
+        snippet: buildSnippet(note.plainText, note.summary, terms, 180),
+        url: `/notes/${note.slug}`,
+        markdownUrl: `/notes/${note.slug}.md`,
+      });
+    }
+
+    results.sort(
+      (a, b) =>
+        b.score - a.score ||
+        b.date.localeCompare(a.date) ||
+        a.slug.localeCompare(b.slug),
+    );
+  }
+
+  if (
+    typeof options.limit === "number" &&
+    Number.isFinite(options.limit) &&
+    options.limit > 0
+  ) {
+    return results.slice(0, Math.floor(options.limit));
+  }
+
+  return results;
 }
 
 /** Returns the newer and older neighbors relative to the sorted notes list. */

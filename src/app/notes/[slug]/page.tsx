@@ -54,13 +54,32 @@ export default async function NotePage({ params }: PageProps<"/notes/[slug]">) {
   }
 
   const { newer, older } = getAdjacentNotes(note.slug);
+  const articleUrl = `${site.url}/notes/${note.slug}`;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: note.title,
+    datePublished: note.date,
+    description: note.summary,
+    keywords: note.tags.join(", "),
+    author: {
+      "@type": "Person",
+      name: site.name,
+      url: site.url,
+    },
+    url: articleUrl,
+  };
 
   return (
     <div className="mx-auto w-full max-w-3xl px-6 py-14 sm:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <nav aria-label="Breadcrumb">
         <Link
           href="/notes"
-          className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-accent"
+          className="inline-flex min-h-6 items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-accent"
         >
           <ArrowIcon className="h-3.5 w-3.5 rotate-180" />
           All notes
@@ -158,7 +177,7 @@ export default async function NotePage({ params }: PageProps<"/notes/[slug]">) {
           <div className="mt-8">
             <Link
               href="/notes"
-              className="inline-flex items-center gap-2 font-mono text-xs text-accent transition-opacity hover:opacity-80"
+              className="inline-flex min-h-6 items-center gap-2 font-mono text-xs text-accent transition-opacity hover:opacity-80"
             >
               <ArrowIcon className="h-3.5 w-3.5 rotate-180" />
               Back to all notes

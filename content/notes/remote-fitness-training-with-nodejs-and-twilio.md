@@ -30,7 +30,7 @@ Twilio provides the infrastructure needed to host and run one on one or group vi
 
 The biggest advantage of using Twilio is their pay-as-you-go pricing model. We do not pay if nobody uses our service. This is in contrast to hosting your own video calling service where you end up paying a fixed instance cost even if no one is using the service.
 
-Twilio offers different prices for one-on-one and group calls. Depending on your need, you can create the type of room and Twilio will calculate the pricing for it. Pricing details can be found [here](https://www.twilio.com/video/pricing).
+Twilio offers different prices for one-on-one and group calls. Depending on your need, you can create the type of room and Twilio will calculate the pricing for it. See [Twilio Video pricing](https://www.twilio.com/video/pricing) for details.
 
 ## Alright, how do we do it?
 
@@ -129,9 +129,9 @@ res.json({
 });
 ```
 
-You see `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` in the gist above. These values can be found in your Twilio account settings page [here](https://www.twilio.com/console/video/dev-tools/api-keys).
+You see `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` in the gist above. These values can be found on [your Twilio account settings page](https://www.twilio.com/console/video/dev-tools/api-keys).
 
-More details about Authentication can be found [here](https://www.twilio.com/docs/video/javascript-getting-started#2-get-an-api-key).
+More details can be found in [Twilio's JavaScript authentication guide](https://www.twilio.com/docs/video/javascript-getting-started#2-get-an-api-key).
 
 ### Connect to Twilio room
 

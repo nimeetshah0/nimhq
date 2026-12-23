@@ -26,9 +26,9 @@ _It’s brilliance lies in the fact that it will make sure that an experiment ru
 
 For example, if we decide to show the onboarding flow to User A, PlanOut will make sure that User A will always see the onboarding flow — no matter how many times they launch our app.
 
-You can read more about PlanOut [here](https://facebook.github.io/planout/).
+You can read more in the [PlanOut documentation](https://facebook.github.io/planout/).
 
-We will use the JS port of the original framework. It can be found [here](https://github.com/rawls238/PlanOut.js).
+We will use the JS port of the original framework, [PlanOut.js on GitHub](https://github.com/rawls238/PlanOut.js).
 
 The PlanOut.js GitHub repository has an example implementation which is class based. The newer versions of ReactJS are hook based and we don't really have class based components anymore.
 

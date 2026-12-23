@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/icons";
-import { NoteList } from "@/components/note-list";
-import { getAllNotes } from "@/lib/notes";
+import { NotesSearch, type SearchableNote } from "@/components/notes-search";
+import { getAllNotes, getNoteBySlug } from "@/lib/notes";
 
 export const metadata: Metadata = {
   title: "Notes",
@@ -11,8 +11,31 @@ export const metadata: Metadata = {
   alternates: { canonical: "/notes" },
 };
 
+function stripMarkdown(markdown: string): string {
+  return markdown
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^\s*[-*+]\s+/gm, "")
+    .replace(/^\s*\d+\.\s+/gm, "")
+    .replace(/^\s*>\s+/gm, "")
+    .replace(/[*_~]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export default function NotesPage() {
   const notes = getAllNotes();
+  const searchableNotes: SearchableNote[] = notes.map((meta) => {
+    const fullNote = getNoteBySlug(meta.slug);
+
+    return {
+      ...meta,
+      plainText: fullNote ? stripMarkdown(fullNote.content) : "",
+    };
+  });
 
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-24">
@@ -41,13 +64,13 @@ export default function NotesPage() {
         </span>
       </p>
 
-      <div className="mt-12">
+      <div className="mt-10">
         {notes.length === 0 ? (
           <div className="rounded-xl border border-dashed border-edge-2 bg-panel/40 p-8 text-center font-mono text-sm text-muted">
             No notes published yet.
           </div>
         ) : (
-          <NoteList notes={notes} animate={false} />
+          <NotesSearch notes={searchableNotes} />
         )}
       </div>
     </div>
