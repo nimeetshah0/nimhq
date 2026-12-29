@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/icons";
 import { NotesSearch, type SearchableNote } from "@/components/notes-search";
-import { getAllNotes, getNoteBySlug } from "@/lib/notes";
+import { getAllNotes, getNoteBySlug, stripMarkdown } from "@/lib/notes";
 
 export const metadata: Metadata = {
   title: "Notes",
@@ -10,21 +10,6 @@ export const metadata: Metadata = {
     "Notes, thoughts, and articles on engineering, products, and physics by Nimeet Shah.",
   alternates: { canonical: "/notes" },
 };
-
-function stripMarkdown(markdown: string): string {
-  return markdown
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/`([^`]+)`/g, "$1")
-    .replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/^#{1,6}\s+/gm, "")
-    .replace(/^\s*[-*+]\s+/gm, "")
-    .replace(/^\s*\d+\.\s+/gm, "")
-    .replace(/^\s*>\s+/gm, "")
-    .replace(/[*_~]+/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
 
 export default function NotesPage() {
   const notes = getAllNotes();

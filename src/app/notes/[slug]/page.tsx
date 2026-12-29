@@ -9,7 +9,7 @@ import {
   getAllNotes,
   getNoteBySlug,
 } from "@/lib/notes";
-import { site } from "@/lib/site";
+import { site, socials } from "@/lib/site";
 
 export function generateStaticParams() {
   return getAllNotes().map((note) => ({ slug: note.slug }));
@@ -28,14 +28,27 @@ export async function generateMetadata({
   return {
     title: note.title,
     description: note.summary,
-    alternates: { canonical: `/notes/${note.slug}` },
+    keywords: note.tags,
+    alternates: {
+      canonical: `/notes/${note.slug}`,
+      types: {
+        "text/markdown": [
+          {
+            url: `/notes/${note.slug}.md`,
+            title: `${note.title} (Markdown)`,
+          },
+        ],
+      },
+    },
     openGraph: {
       type: "article",
       url: `/notes/${note.slug}`,
       title: note.title,
       description: note.summary,
       publishedTime: note.date,
+      modifiedTime: note.date,
       authors: [site.name],
+      tags: note.tags,
     },
     twitter: {
       card: "summary_large_image",
@@ -55,19 +68,76 @@ export default async function NotePage({ params }: PageProps<"/notes/[slug]">) {
 
   const { newer, older } = getAdjacentNotes(note.slug);
   const articleUrl = `${site.url}/notes/${note.slug}`;
+  const markdownUrl = `${site.url}/notes/${note.slug}.md`;
+  const sameAs = socials
+    .filter((social) => social.id !== "mail")
+    .map((social) => social.href);
+  const author = {
+    "@type": "Person",
+    name: site.name,
+    url: site.url,
+    jobTitle: site.work.title,
+    worksFor: {
+      "@type": "Organization",
+      name: site.work.company,
+      url: site.work.url,
+    },
+    sameAs,
+  };
   const articleJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: note.title,
-    datePublished: note.date,
-    description: note.summary,
-    keywords: note.tags.join(", "),
-    author: {
-      "@type": "Person",
-      name: site.name,
-      url: site.url,
-    },
-    url: articleUrl,
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${articleUrl}#article`,
+        headline: note.title,
+        description: note.summary,
+        url: articleUrl,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": articleUrl,
+        },
+        datePublished: note.date,
+        dateModified: note.date,
+        inLanguage: "en-US",
+        wordCount: note.wordCount,
+        timeRequired: `PT${note.readingTime}M`,
+        keywords: note.tags,
+        articleSection: "Notes",
+        isAccessibleForFree: true,
+        author,
+        publisher: author,
+        encoding: {
+          "@type": "MediaObject",
+          encodingFormat: "text/markdown",
+          contentUrl: markdownUrl,
+        },
+        ...(note.originalUrl ? { isBasedOn: note.originalUrl } : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: site.url,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Notes",
+            item: `${site.url}/notes`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: note.title,
+            item: articleUrl,
+          },
+        ],
+      },
+    ],
   };
 
   return (

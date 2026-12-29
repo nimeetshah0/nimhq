@@ -7,6 +7,7 @@ export type NoteMeta = {
   date: string;
   summary: string;
   tags: string[];
+  wordCount: number;
   readingTime: number;
   originalUrl?: string;
   draft?: boolean;
@@ -122,12 +123,14 @@ function parseFrontmatter(raw: string): {
   return { data, content: match[2].trim() };
 }
 
-function stripMarkdown(markdown: string): string {
+export function stripMarkdown(markdown: string): string {
   return markdown
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/`([^`]+)`/g, "$1")
     .replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/^\s*\|?(?:\s*:?-+:?\s*\|)+\s*$/gm, " ")
+    .replace(/\|/g, " ")
     .replace(/^#{1,6}\s+/gm, "")
     .replace(/^\s*[-*+]\s+/gm, "")
     .replace(/^\s*\d+\.\s+/gm, "")
@@ -198,6 +201,7 @@ function loadAllNotes(): LoadedNote[] {
       date,
       summary,
       tags,
+      wordCount,
       readingTime: Math.max(1, Math.round(wordCount / 200)),
       originalUrl,
       draft,

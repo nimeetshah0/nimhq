@@ -23,19 +23,76 @@ function extractCodeLanguage(children: ReactNode): string | null {
   return null;
 }
 
+function isReactNode(value: unknown): value is ReactNode {
+  return (
+    value === null ||
+    value === undefined ||
+    typeof value === "string" ||
+    typeof value === "number" ||
+    typeof value === "boolean" ||
+    Array.isArray(value) ||
+    isValidElement(value)
+  );
+}
+
+function extractPlainText(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") {
+    return String(node);
+  }
+
+  if (Array.isArray(node)) {
+    return node.map(extractPlainText).join("");
+  }
+
+  if (isValidElement(node)) {
+    const props: unknown = node.props;
+    if (
+      typeof props === "object" &&
+      props !== null &&
+      "children" in props &&
+      isReactNode(props.children)
+    ) {
+      return extractPlainText(props.children);
+    }
+  }
+
+  return "";
+}
+
+function headingId(children: ReactNode): string | undefined {
+  const slug = extractPlainText(children)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  return slug || undefined;
+}
+
 const components: Components = {
   h1: ({ children }) => (
-    <h2 className="mb-4 mt-10 scroll-mt-24 text-2xl font-semibold tracking-tight text-ink">
+    <h2
+      id={headingId(children)}
+      className="mb-4 mt-10 scroll-mt-24 text-2xl font-semibold tracking-tight text-ink"
+    >
       {children}
     </h2>
   ),
   h2: ({ children }) => (
-    <h2 className="mb-4 mt-10 scroll-mt-24 text-2xl font-semibold tracking-tight text-ink">
+    <h2
+      id={headingId(children)}
+      className="mb-4 mt-10 scroll-mt-24 text-2xl font-semibold tracking-tight text-ink"
+    >
       {children}
     </h2>
   ),
   h3: ({ children }) => (
-    <h3 className="mb-3 mt-8 scroll-mt-24 text-lg font-semibold tracking-tight text-ink">
+    <h3
+      id={headingId(children)}
+      className="mb-3 mt-8 scroll-mt-24 text-lg font-semibold tracking-tight text-ink"
+    >
       {children}
     </h3>
   ),
@@ -108,19 +165,29 @@ const components: Components = {
     );
   },
   table: ({ children }) => (
-    <div className="my-6 overflow-x-auto rounded-lg border border-edge">
-      <table className="w-full border-collapse text-left text-sm">
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label="Data table"
+      className="note-table-wrapper my-6 overflow-x-auto rounded-xl border border-edge bg-panel/40"
+    >
+      <table className="w-full min-w-[38rem] border-separate border-spacing-0 text-left text-sm">
         {children}
       </table>
     </div>
   ),
   th: ({ children }) => (
-    <th className="border-b border-edge bg-panel px-3 py-2 font-semibold text-ink">
+    <th
+      scope="col"
+      className="whitespace-nowrap border-b border-edge bg-panel px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-muted"
+    >
       {children}
     </th>
   ),
   td: ({ children }) => (
-    <td className="border-b border-edge px-3 py-2 text-ink/85">{children}</td>
+    <td className="border-b border-edge/80 px-4 py-3 align-top leading-relaxed text-ink/85">
+      {children}
+    </td>
   ),
   img: ({ src, alt }) => (
     // Markdown notes may reference arbitrary external or local image URLs.
@@ -136,7 +203,10 @@ const components: Components = {
 
 export function NoteBody({ content }: { content: string }) {
   return (
-    <Markdown remarkPlugins={[remarkGfm]} components={components}>
+    <Markdown
+      remarkPlugins={[[remarkGfm, { singleTilde: false }]]}
+      components={components}
+    >
       {content}
     </Markdown>
   );

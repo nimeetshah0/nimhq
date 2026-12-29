@@ -130,6 +130,20 @@
   font-family: var(--font-mono);
   font-size: 0.875em;
   color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.note-prose li > ul,
+.note-prose li > ol {
+  margin-block: 0.75rem 0.25rem;
+}
+
+.note-table-wrapper {
+  max-inline-size: 100%;
+}
+
+.note-prose tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .note-prose pre code {
